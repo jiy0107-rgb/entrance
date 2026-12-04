@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#174a72" />
+  <meta name="description" content="학부모님을 위한 학교 방문 절차 및 안전 수칙 안내" />
+  <title>학교 방문 안내 | 학부모님을 위한 안내</title>
+  <style>
+    :root {
+      --navy: #174a72;
+      --blue: #236b9b;
+      --sky: #eaf4fa;
+      --mint: #e9f6f1;
+      --ink: #203344;
+      --muted: #617487;
+      --line: #dce7ee;
+      --paper: #ffffff;
+      --bg: #f5f8fb;
+      --amber: #fff6df;
+      --shadow: 0 14px 40px rgba(28, 66, 94, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .topbar {
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: white; background: var(--navy); border-radius: 12px; font-size: 20px;
+    }
+    .nav { display: flex; gap: 20px; align-items: center; font-size: 14px; color: var(--muted); }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--blue); }
+    .hero-wrap { background: linear-gradient(135deg, #e9f4fb 0%, #f4f8fc 55%, #eaf6f1 100%); }
+    .hero {
+      max-width: 1100px; margin: auto; padding: 66px 24px 58px;
+      display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 36px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+      background: #fff; color: var(--blue); padding: 7px 13px; font-weight: 750; font-size: 13px;
+      box-shadow: 0 4px 14px rgba(38, 91, 126, .07);
+    }
+    h1 { margin: 18px 0 14px; color: #123d5e; font-size: clamp(34px, 5vw, 54px); line-height: 1.2; letter-spacing: -.045em; }
+    .hero p { color: #4e6578; font-size: 17px; max-width: 620px; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 750;
+      cursor: pointer; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--navy); box-shadow: 0 8px 18px rgba(23,74,114,.2); }
+    .btn-light { background: #fff; color: var(--navy); border: 1px solid #d6e4ec; }
+    .hero-art {
+      min-height: 255px; border-radius: 30px; background: rgba(255,255,255,.68);
+      border: 1px solid rgba(255,255,255,.95); box-shadow: var(--shadow);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border-radius: 50%; background: #dceef7; }
+    .hero-art:before { width: 210px; height: 210px; top: -80px; right: -50px; }
+    .hero-art:after { width: 135px; height: 135px; bottom: -65px; left: -35px; background: #d9efe5; }
+    .school-illustration { z-index: 1; text-align: center; font-size: 92px; filter: drop-shadow(0 10px 8px rgba(28,70,95,.12)); }
+    .school-illustration span { display: block; margin-top: -8px; font-size: 14px; color: var(--navy); font-weight: 800; letter-spacing: .02em; }
+    main { max-width: 1100px; margin: auto; padding: 42px 24px 76px; }
+    section { scroll-margin-top: 88px; margin-bottom: 54px; }
+    .section-head { margin-bottom: 22px; }
+    .section-kicker { color: var(--blue); font-size: 13px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin: 5px 0 7px; font-size: clamp(25px, 3.2vw, 34px); color: #173e5d; letter-spacing: -.035em; line-height: 1.3; }
+    .section-desc { color: var(--muted); margin: 0; }
+    .notice {
+      display: flex; gap: 13px; align-items: flex-start; padding: 17px 19px;
+      background: var(--amber); border: 1px solid #f3e5bd; border-radius: 16px; color: #6a5424;
+      margin: 24px 0 28px;
+    }
+    .notice strong { display: block; margin-bottom: 2px; color: #5b4517; }
+    .notice-icon { font-size: 22px; line-height: 1.4; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .step {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 21px; box-shadow: 0 5px 18px rgba(24,65,93,.035); min-height: 188px;
+    }
+    .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+    .step-num { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--sky); color: var(--navy); font-weight: 900; }
+    .step-icon { font-size: 25px; }
+    .step h3 { margin: 0 0 7px; font-size: 18px; color: #1c405d; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: 0 5px 18px rgba(24,65,93,.035); }
+    .panel h3 { margin: 0 0 16px; color: #1a4565; font-size: 20px; }
+    .checklist { display: grid; gap: 12px; }
+    .check-item { display: flex; gap: 11px; align-items: flex-start; color: #41596d; }
+    .check-item input { accent-color: var(--blue); width: 18px; height: 18px; margin: 4px 0 0; flex: 0 0 auto; }
+    .check-item label { cursor: pointer; }
+    .check-item small { display: block; color: #80909d; font-size: 12px; }
+    .rule-list { display: grid; gap: 14px; }
+    .rule { display: flex; gap: 12px; align-items: flex-start; }
+    .rule-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--mint); }
+    .rule strong { display: block; color: #29485e; margin-bottom: 1px; }
+    .rule p { margin: 0; color: var(--muted); font-size: 14px; }
+    .info-card {
+      background: linear-gradient(120deg, #174a72, #236b9b); color: #fff; border-radius: var(--radius);
+      padding: 26px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .info-card h2 { color: #fff; margin-top: 0; }
+    .info-card p { color: #dbeaf4; margin: 0; }
+    .contact-details { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 17px 19px; }
+    .contact-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.16); font-size: 14px; }
+    .contact-row:last-child { border-bottom: 0; }
+    .contact-row span:first-child { color: #d8e9f4; }
+    .contact-row strong { text-align: right; }
+    .faq-list { display: grid; gap: 10px; }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 0 18px; }
+    summary { cursor: pointer; list-style: none; padding: 17px 28px 17px 0; color: #28485f; font-weight: 780; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: "+"; position: absolute; right: 0; top: 13px; font-size: 23px; color: var(--blue); font-weight: 500; }
+    details[open] summary:after { content: "−"; }
+    details p { color: var(--muted); margin: -2px 0 17px; font-size: 14px; }
+    .footer { background: #edf3f7; border-top: 1px solid var(--line); }
+    .footer-inner { max-width: 1100px; margin: auto; padding: 25px 24px 34px; display: flex; justify-content: space-between; align-items: center; gap: 18px; color: #6e8190; font-size: 13px; }
+    .footer strong { color: #38576d; }
+    .smallprint { font-size: 12px; color: #7a8d9b; margin-top: 10px; }
+    .backtop { text-decoration: none; color: var(--navy); font-weight: 800; white-space: nowrap; }
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 45px; gap: 26px; }
+      .hero-art { min-height: 180px; }
+      .school-illustration { font-size: 70px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .two-col, .info-card { grid-template-columns: 1fr; }
+      main { padding-top: 32px; }
+    }
+    @media (max-width: 480px) {
+      .topbar-inner { padding: 10px 16px; }
+      .hero { padding: 38px 18px 40px; }
+      main { padding-left: 16px; padding-right: 16px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .panel { padding: 20px; }
+      .footer-inner { padding-left: 16px; padding-right: 16px; align-items: flex-start; flex-direction: column; }
+      .hero p { font-size: 15px; }
+    }
+    @media print {
+      .topbar, .hero-actions, .backtop { display: none !important; }
+      body { background: white; }
+      .hero-wrap { background: white; }
+      .hero { padding: 20px 0; }
+      main { padding: 10px 0; }
+      section { break-inside: avoid; margin-bottom: 25px; }
+      .step, .panel, details { box-shadow: none; }
+      details p { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="학교 방문 안내 처음으로">
+        <span class="brand-mark" aria-hidden="true">🏫</span>
+        <span>[학교명] 학교 방문 안내</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#process">방문 절차</a>
+        <a href="#prepare">방문 전 확인</a>
+        <a href="#rules">방문 수칙</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span aria-hidden="true">💙</span> 학부모님을 위한 학교 방문 안내</div>
+        <h1>안전한 학교 방문,<br />함께 지켜요!</h1>
+        <p>우리 아이들이 안전하고 즐겁게 생활할 수 있도록 학교 방문 절차를 안내해 드립니다. 방문 전에 내용을 확인하시고, 학교의 안내에 따라 협조해 주세요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#process">방문 절차 확인하기 <span aria-hidden="true">→</span></a>
+          <button class="btn btn-light" type="button" onclick="window.print()">안내문 인쇄하기 <span aria-hidden="true">🖨️</span></button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="school-illustration">🏫<span>안전한 학교, 함께 만드는 약속</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="process">
+      <div class="section-head">
+        <div class="section-kicker">VISIT PROCESS</div>
+        <h2>학교 방문은 이렇게 진행됩니다</h2>
+        <p class="section-desc">방문 전 연락부터 귀가까지, 아래 순서에 따라 이용해 주세요.</p>
+      </div>
+      <div class="notice" role="note">
+        <div class="notice-icon" aria-hidden="true">📌</div>
+        <div><strong>방문 전 학교에 먼저 연락해 주세요.</strong>방문 예약 방법과 가능 시간은 학교별로 다를 수 있습니다. 방문 목적과 희망 일정을 학교에 미리 알려주시고 안내를 받아 주세요.</div>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-top"><span class="step-num">01</span><span class="step-icon" aria-hidden="true">📞</span></div>
+          <h3>방문 일정 협의</h3>
+          <p>학교에 먼저 연락하여 방문 목적과 희망 날짜·시간을 알리고 방문 방법을 확인합니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">02</span><span class="step-icon" aria-hidden="true">🚪</span></div>
+          <h3>지정 출입구 이용</h3>
+          <p>학교에서 안내한 정문 등 지정된 출입구로 방문해 주세요.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">03</span><span class="step-icon" aria-hidden="true">🪪</span></div>
+          <h3>신분 및 방문 목적 확인</h3>
+          <p>출입관리 담당자에게 방문 목적을 말씀하시고, 안내에 따라 신분 확인과 방문 기록을 진행합니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">04</span><span class="step-icon" aria-hidden="true">🎫</span></div>
+          <h3>방문증 수령·착용</h3>
+          <p>학교에서 방문증을 발급하는 경우 잘 보이는 곳에 착용하고, 안내받은 방법을 따라 주세요.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">05</span><span class="step-icon" aria-hidden="true">👩‍🏫</span></div>
+          <h3>안내된 장소에서 면담</h3>
+          <p>담당 교직원의 안내에 따라 약속된 장소로 이동합니다. 허가받지 않은 교실이나 교내 공간에는 출입하지 않습니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">06</span><span class="step-icon" aria-hidden="true">👋</span></div>
+          <h3>방문증 반납·귀가</h3>
+          <p>면담을 마친 뒤 방문증을 반납하고, 안내된 출입구를 통해 학교 밖으로 이동합니다.</p>
+        </article>
+      </div>
+      <p class="smallprint">※ 위 절차는 일반적인 안내 예시입니다. 실제 출입 절차와 방문증 운영 여부는 학교의 안내 및 운영 방침을 우선해 주세요.</p>
+    </section>
+
+    <section id="prepare">
+      <div class="section-head">
+        <div class="section-kicker">BEFORE YOU VISIT</div>
+        <h2>방문 전에 확인해 주세요</h2>
+        <p class="section-desc">아래 항목을 미리 확인하면 더 원활하게 방문하실 수 있습니다.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>✅ 방문 전 체크리스트</h3>
+          <div class="checklist">
+            <div class="check-item"><input id="c1" type="checkbox" /><label for="c1">학교에 방문 일정과 목적을 미리 알렸나요?<small>예약 방법 및 방문 가능 시간을 확인해 주세요.</small></label></div>
+            <div class="check-item"><input id="c2" type="checkbox" /><label for="c2">본인 확인을 위한 신분증을 준비했나요?<small>신분 확인 방법은 출입관리 담당자의 안내를 따라 주세요.</small></label></div>
+            <div class="check-item"><input id="c3" type="checkbox" /><label for="c3">방문 장소와 담당자를 확인했나요?<small>면담 장소와 담당 교직원을 미리 확인해 주세요.</small></label></div>
+            <div class="check-item"><input id="c4" type="checkbox" /><label for="c4">학교에서 안내한 출입구를 확인했나요?<small>지정된 출입구를 이용해 주세요.</small></label></div>
+          </div>
+        </div>
+        <div class="panel" id="rules">
+          <h3>🏫 학교 방문 시 지켜주세요</h3>
+          <div class="rule-list">
+            <div class="rule"><span class="rule-icon" aria-hidden="true">🎫</span><div><strong>방문증 착용</strong><p>방문증을 발급받은 경우 교내에서 잘 보이도록 착용해 주세요.</p></div></div>
+            <div class="rule"><span class="rule-icon" aria-hidden="true">🧭</span><div><strong>안내된 장소와 동선 이용</strong><p>담당자의 안내에 따라 이동하고, 승인되지 않은 공간에는 들어가지 않습니다.</p></div></div>
+            <div class="rule"><span class="rule-icon" aria-hidden="true">🤫</span><div><strong>수업과 교육활동 배려</strong><p>수업 및 학생들의 교육활동이 방해되지 않도록 협조해 주세요.</p></div></div>
+            <div class="rule"><span class="rule-icon" aria-hidden="true">📷</span><div><strong>사진·영상 촬영 주의</strong><p>학생과 교직원의 사진이나 영상 촬영은 학교에 먼저 문의하고 허가를 확인해 주세요.</p></div></div>
+            <div class="rule"><span class="rule-icon" aria-hidden="true">🔐</span><div><strong>개인정보와 학생 안전 보호</strong><p>다른 학생의 개인정보와 초상권을 존중해 주세요.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <div class="info-card">
+        <div>
+          <div class="section-kicker" style="color:#b9dced">SCHOOL CONTACT</div>
+          <h2 id="contact-title">방문 전, 학교로 문의해 주세요</h2>
+          <p>방문 예약, 상담 일정, 출입 방법 등 궁금한 점은 학교로 연락해 주시면 안내해 드리겠습니다.</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-row"><span>학교명</span><strong>[학교명 입력]</strong></div>
+          <div class="contact-row"><span>대표 전화</span><strong>[전화번호 입력]</strong></div>
+          <div class="contact-row"><span>방문 문의</span><strong>[담당 부서 입력]</strong></div>
+          <div class="contact-row"><span>방문 가능 시간</span><strong>[운영 시간 입력]</strong></div>
+        </div>
+      </div>
+      <p class="smallprint">※ 위 연락처와 운영 시간은 실제 학교 정보로 변경한 뒤 게시해 주세요.</p>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div class="section-kicker">FAQ</div>
+        <h2>자주 묻는 질문</h2>
+        <p class="section-desc">학부모님께서 자주 궁금해하시는 내용을 모았습니다.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>예약하지 않고 방문해도 되나요?</summary>
+          <p>학교마다 방문 예약 운영 방식이 다릅니다. 원활한 안내와 안전한 출입관리를 위해 방문 전에 학교로 연락하여 예약 필요 여부와 방문 가능 시간을 확인해 주세요.</p>
+        </details>
+        <details>
+          <summary>학교에 방문할 때 신분증이 필요한가요?</summary>
+          <p>방문자 확인을 위해 신분증 제시를 요청할 수 있습니다. 방문 전 신분증을 준비하시고, 확인 절차는 출입관리 담당자의 안내를 따라 주세요.</p>
+        </details>
+        <details>
+          <summary>자녀에게 물건을 전달하고 싶어요.</summary>
+          <p>학생의 수업과 학교생활에 지장이 없도록 학교에 먼저 연락해 주세요. 물품은 학교에서 안내하는 담당자 또는 지정된 장소를 통해 전달해 주세요.</p>
+        </details>
+        <details>
+          <summary>담임 선생님과 상담하려면 어떻게 하나요?</summary>
+          <p>담임 선생님과 상담을 원하시는 경우 학교 또는 담임 선생님께 먼저 연락해 상담 가능한 날짜와 시간을 협의해 주세요.</p>
+        </details>
+        <details>
+          <summary>갑자기 학교를 방문해야 하는 상황에는 어떻게 하나요?</summary>
+          <p>긴급하거나 불가피한 사정이 있는 경우에도 학교 대표 전화로 먼저 연락해 상황을 설명하고 안내를 받아 주세요. 학교 도착 후에는 지정된 출입 절차에 협조해 주세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <section aria-label="마무리 안내">
+      <div class="notice" style="margin-bottom:0; background:var(--mint); border-color:#d1eadf; color:#386653;">
+        <div class="notice-icon" aria-hidden="true">🤝</div>
+        <div><strong style="color:#245541">학부모님의 협조가 아이들의 안전을 지킵니다.</strong>학교는 학생과 교직원 모두가 안전하게 생활할 수 있는 공간입니다. 학부모님의 이해와 협조에 감사드립니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>[학교명]</strong><br />본 안내는 학부모님의 학교 방문 절차 이해를 돕기 위한 자료입니다.</div>
+      <a class="backtop" href="#top">맨 위로 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
